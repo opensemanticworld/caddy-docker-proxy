@@ -27,6 +27,8 @@ services:
       caddy.acme_ca: https://acme...
       caddy.acme_eab.key_id: xxx 
       caddy.acme_eab.mac_key: xxx
+      # key type of issued certs, global: ed25519|p256|p384|rsa2048|rsa4096 (default p256)
+      caddy.key_type: p384
       # subpaths
       caddy.1_handle_path: /docs/*
       caddy.1_handle_path.reverse_proxy: "{{upstreams 8080}}"
@@ -41,6 +43,9 @@ services:
       caddy_1: some.domain.com
       caddy_1.redir: https://some.other.domain.com{uri} permanent
       caddy_1.tls: /ssl/certs/my.crt /ssl/certs/my.key
+      # per-site key type override for an automatically issued cert (instead of caddy_1.tls above)
+      # caddy_2: other.domain.com
+      # caddy_2.tls.key_type: p384
       # basic auth see: https://caddyserver.com/docs/caddyfile/directives/basicauth
       caddy.basicauth.<username>: <hashed_password_with_all_$_replaced_with_$$>
       # CORS

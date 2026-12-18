@@ -21,6 +21,9 @@ services:
       # caddy.acme_ca: <api_endpoint>
       # caddy.acme_eab.key_id: <key_id> 
       # caddy.acme_eab.mac_key: <mac_key>
+      ## key type of automatically issued certs (global, all issuers)
+      ## ed25519|p256|p384|rsa2048|rsa4096; released Caddy defaults to p256
+      # caddy.key_type: p384
       ## redirects
       # caddy_1: <old_domain>
       # caddy_1.redir: <new_domain>{uri} permanent

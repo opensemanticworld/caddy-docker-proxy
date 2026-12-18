@@ -5,3 +5,5 @@ services:
       caddy.acme_ca: "${ACME_CA}"
       caddy.acme_eab.key_id: "${ACME_EAB_KEY_ID}" 
       caddy.acme_eab.mac_key: "${ACME_EAB_MAC_KEY}"
+      # key type of issued certs (the CA must accept it)
+      # caddy.key_type: p384
